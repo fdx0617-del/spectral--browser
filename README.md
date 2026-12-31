@@ -1,21 +1,112 @@
-# 地物波谱库浏览器
+<h1 align="center">地物波谱库浏览器</h1>
 
-[下载项目压缩包](spectral-browser.zip) · [查看源码](spectral-browser/) · [修改说明](docs/地物波谱库浏览器-修改与优化说明.txt) · [测试结果](spectral-browser/comparison.csv)
+<p align="center">对比地物光谱，模拟卫星波段反射率，探索同一样本在不同传感器下的表现。</p>
 
-解压后在 index.html 所在目录运行 `python -m http.server 8000`，用浏览器打开 http://localhost:8000 。Windows 也可用 `py -m http.server 8000`。请勿直接双击 HTML，浏览器会限制本地 JSON 读取。Plotly 2.35.2 已随包提供。项目是静态 HTML、CSS 与 JavaScript，无需 Java 环境。
+<p align="center">
+  <strong>805 条光谱</strong>　·　5 类地物　·　3 套传感器　·　25 个波段
+</p>
 
-## 答辩演示
+<p align="center">
+  <a href="https://github.com/fdx0617-del/spectral--browser/raw/refs/heads/main/spectral-browser.zip"><strong>下载项目 ZIP</strong></a>　｜　
+  <a href="#快速开始">快速开始</a>　｜　
+  <a href="spectral-browser/">浏览源码</a>　｜　
+  <a href="spectral-browser/comparison.csv">测试数据</a>　｜　
+  <a href="docs/地物波谱库浏览器-修改与优化说明.txt">修改说明</a>
+</p>
 
-搜索 veg104（新鲜橡叶），依次选择 Landsat-8 OLI B5、Sentinel-2A MSI B8、高分一号 WFV1 B4。模拟近红外反射率应分别为 0.85781、0.84670、0.84151。再选 veg003 查看高分缺测提示。样本名称只在列表中整理分隔符，保留原文件名与 ID。
+![浏览器运行截图，选中新鲜橡叶 veg104 和 Landsat-8 OLI 近红外 B5 波段](docs/preview.png)
 
-## 数据与适用范围
+<p align="center"><em>新鲜橡叶的反射率在红光到近红外之间迅速上升。深橙色区域标出 Landsat-8 OLI 的 B5 波段。</em></p>
 
-- 基线提交 9a0b5f3a5e3a687f1796e56462aadf66535934c8。data 目录的五个样本文件保持原样。805 条 ASD 记录中，252 条至少有一个 null。采样间隔 1 nm 不代表仪器分辨率。原始场景应通过 original_file 回查 [USGS v7](https://doi.org/10.3133/ds1035)。不能凭连续性认定实验室或卫星来源。
-- water 类含 16 条融雪、4 条水与蒙脱石混合样本和 1 条藻类相关记录。分类仅供检索。跨库比较先匹配材料、混合比例、粒径与含水量，再核对光照与观测几何、参考板、仪器和校准。统一单位与有效分辨率后再比较共同有效区间。本项目没有第二个独立光谱库，尚不能验证跨库差异的原因。
-- Landsat-8 响应沿用原包标注的 RTTOV 表。新增 [S2A_MSI](https://github.com/acolite/acolite/blob/main/data/RSR/S2A_MSI.txt) 与 [GF1_WFV1](https://github.com/acolite/acolite/blob/main/data/RSR/GF1_WFV1.txt) 来自 ACOLITE，原表在 sensor/raw，运行 python import_srf.py 可重新转换。前者表头指向 ESA 2018 数据，后者注明 Rugang Tang Excel、2019 年整理，未与官方定标表逐点核验。仅供教学，不能外推至其他星或相机。色带表示标称范围，不定义响应函数。
-- 使用相同 1 nm 网格的复合梯形积分 ∫ρS dλ / ∫S dλ。仅模拟传感器响应，未加入太阳辐照度、大气或空间混合。拒绝不匹配的网格。覆盖率是有效采样点梯形权重占比。任一非零响应点缺失就不输出加权值，这是项目保守策略，无官方阈值含义。尤其高分表在整个 400–1040 nm 内有微弱响应，可能使更多记录不可用。
-- 绿光、红光、近红外分别采用 OLI B3/B4/B5，MSI B3/B4/B8，WFV1 B2/B3/B4。NDWI 使用 [McFeeters 水体定义](https://doi.org/10.1080/01431169608948714)，即 (绿−近红外)/(绿+近红外)。NDVI 为 (近红外−红)/(近红外+红)。只使用本传感器的加权结果，缺测或分母为零不输出。
+## 快速开始
 
-## 测试与复现
+1. **下载并解压** [项目压缩包](https://github.com/fdx0617-del/spectral--browser/raw/refs/heads/main/spectral-browser.zip)，打开包含 `index.html` 的文件夹。
+2. **启动本地服务**。在该文件夹打开终端，按系统选择一条命令。
 
-运行 `node test.js` 进行边界测试和 805 条样本批量计算，重建 comparison.csv。各传感器每个波段各有两行，nominal 是标称区间闭区间内样本算术平均，full_grid 是整张响应表波长范围的等权梯形平均（包括带外波长，高分各波段为同一范围）。两者分别与响应加权值配对，逐对取绝对差。后三列为有效配对数、平均绝对差和最大绝对差，均不代表相对卫星实测的误差。
+   | 系统 | 命令（需安装 Python 3） |
+   | :--- | :--- |
+   | Windows | `py -m http.server 8000 --bind 127.0.0.1` |
+   | macOS / Linux | `python3 -m http.server 8000 --bind 127.0.0.1` |
+
+3. **打开 [本地浏览器页面](http://127.0.0.1:8000)**，搜索 `veg104`，勾选样本，再选择传感器和波段。演示结束后在终端按 `Ctrl+C` 停止服务。
+
+> [!TIP]
+> 使用 VS Code 时，也可以安装 Live Server，右键 `index.html` 选择 **Open with Live Server**。直接双击 HTML 可能导致浏览器拦截本地数据读取。
+
+## 同一片橡叶，三个近红外波段
+
+保持样本 `veg104` 不变，依次切换下表中的传感器。即使都叫近红外，各传感器对不同波长的响应权重也有差异，因此模拟结果会随之改变。
+
+| 传感器 | 近红外波段 | 模拟反射率 | 植被指数 NDVI | 水体指数 NDWI |
+| :--- | :---: | ---: | ---: | ---: |
+| Landsat-8 OLI | **B5** | 0.85781 | 0.78427 | −0.68745 |
+| Sentinel-2A MSI | **B8** | 0.84670 | 0.78823 | −0.67070 |
+| 高分一号 WFV1 | **B4** | 0.84151 | 0.75700 | −0.68461 |
+
+**还可以试试**
+
+- **对比曲线**　保留已选样本，搜索并勾选另一条记录。将鼠标移到曲线上，比较同一波长处的反射率。
+- **查看缺测**　选择 `veg003` 和高分一号 WFV1，查看响应覆盖情况。有效响应区有缺测时，程序会暂停输出该波段的加权值。
+
+## 数据与计算方法
+
+<details>
+<summary><strong>样本来自哪里？</strong>　查看分类与缺测情况</summary>
+
+项目收录 [USGS 光谱库第 7 版](https://doi.org/10.3133/ds1035) 的部分 ASD 仪器记录。波长范围为 350 至 2500 nm，采样间隔为 1 nm。采样间隔与仪器光谱分辨率含义不同。
+
+| 项目分类 | 样本数 | 含缺测点的样本数 |
+| :--- | ---: | ---: |
+| 人造材料 | 263 | 20 |
+| 植被 | 218 | 208 |
+| 矿物 | 200 | 4 |
+| 土壤 | 103 | 11 |
+| 水体及冰雪混合样本 | 21 | 9 |
+| **合计** | **805** | **252** |
+
+水体类包含 16 条融雪、4 条水与蒙脱石混合样本和 1 条藻类相关记录，不能代表纯水。跨库比较前，应根据原始文件名核对测量环境、材料组成、含水量、粒径和观测角度，并统一单位与光谱分辨率。
+
+</details>
+
+<details>
+<summary><strong>如何计算波段反射率和指数？</strong>　查看公式与波段组合</summary>
+
+图中色带表示标称范围。[计算模块](spectral-browser/science.js) 使用传感器光谱响应函数 $S(λ)$ 对样本反射率 $ρ(λ)$ 加权，在对齐的 1 nm 网格上进行梯形积分。
+
+$$
+\\rho_{band}=\\frac{\\int \\rho(\\lambda)S(\\lambda)\\,d\\lambda}{\\int S(\\lambda)\\,d\\lambda}
+$$
+
+| 传感器 | 绿光 G | 红光 R | 近红外 NIR |
+| :--- | :---: | :---: | :---: |
+| Landsat-8 OLI | B3 | B4 | B5 |
+| Sentinel-2A MSI | B3 | B4 | B8 |
+| 高分一号 WFV1 | B2 | B3 | B4 |
+
+- **NDVI** = (NIR − R) / (NIR + R)
+- **[NDWI](https://doi.org/10.1080/01431169608948714)** = (G − NIR) / (G + NIR)
+
+每个指数只使用同一传感器的波段。所需波段缺测或分母为零时，页面显示“不可用”。覆盖率仅描述有效样点所占的响应权重。
+
+</details>
+
+<details>
+<summary><strong>如何复现测试？</strong>　查看两种对照方法与响应表来源</summary>
+
+在包含 `index.html` 的目录中使用 Node.js 运行 `node test.js`，即可执行边界测试并重新生成 [comparison.csv](spectral-browser/comparison.csv)。
+
+25 个波段各有两组对照，共 50 组结果。每组统计有效配对数、平均绝对差和最大绝对差。
+
+| 对照方法 | 计算范围 | OLI B7 与响应加权值的平均绝对差 |
+| :--- | :--- | ---: |
+| 标称均值 `nominal` | 标称范围内样点的算术平均 | 0.00078 |
+| 全表等权 `full_grid` | 整张响应表范围内的等权梯形平均 | 0.00896 |
+
+B7 两组对照各有 802 条有效记录。差值反映算法差异，不能用来判断相对卫星实测值的精度。
+
+Landsat-8 沿用原项目标注为 RTTOV 的响应表。[Sentinel-2A](https://github.com/acolite/acolite/blob/main/data/RSR/S2A_MSI.txt) 和 [高分一号 WFV1](https://github.com/acolite/acolite/blob/main/data/RSR/GF1_WFV1.txt) 使用 ACOLITE 整理的响应表，可运行 `python import_srf.py` 从[本地原表](spectral-browser/sensor/raw/)重新转换。
+
+</details>
+
+> [!NOTE]
+> 本项目用于遥感教学。模拟只考虑光谱响应，未纳入太阳辐照度、大气传输或像元混合效应。高分一号 WFV1 响应表尚未与官方定标表逐点核验。
