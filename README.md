@@ -1,4 +1,4 @@
-# 地物波谱库浏览器 · 课程修订版
+# 地物波谱库浏览器
 
 [下载项目压缩包](spectral-browser.zip) · [查看源码](spectral-browser/) · [修改说明](docs/地物波谱库浏览器-修改与优化说明.txt) · [测试结果](spectral-browser/comparison.csv)
 
