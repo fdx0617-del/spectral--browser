@@ -1,6 +1,6 @@
 # 地物波谱库浏览器 · 课程修订版
 
-[下载项目压缩包](spectral-browser.zip) · [查看源码](spectral-browser/) · [修改说明](docs/地物波谱库浏览器-修改与优化说明.txt) · [数据讲解 PPT](docs/spectral.pptx) · [测试结果](spectral-browser/comparison.csv)
+[下载项目压缩包](spectral-browser.zip) · [查看源码](spectral-browser/) · [修改说明](docs/地物波谱库浏览器-修改与优化说明.txt) · [测试结果](spectral-browser/comparison.csv)
 
 解压后在 index.html 所在目录运行 `python -m http.server 8000`，用浏览器打开 http://localhost:8000 。Windows 也可用 `py -m http.server 8000`。请勿直接双击 HTML，浏览器会限制本地 JSON 读取。Plotly 2.35.2 已随包提供。项目是静态 HTML、CSS 与 JavaScript，无需 Java 环境。
 
