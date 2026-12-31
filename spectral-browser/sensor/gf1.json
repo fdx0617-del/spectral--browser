@@ -1,0 +1,5 @@
+{"sensor":"GF-1 WFV1","unit":"nm","bands":[
+{"id":"B1","name_cn":"蓝光","min":450,"max":520},
+{"id":"B2","name_cn":"绿光","min":520,"max":590},
+{"id":"B3","name_cn":"红光","min":630,"max":690},
+{"id":"B4","name_cn":"近红外","min":770,"max":890}]}

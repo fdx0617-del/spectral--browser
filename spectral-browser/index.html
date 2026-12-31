@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地物波谱库浏览器</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="plotly.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 1. 顶部导航栏与实验概述按钮 -->
+    <div class="top-nav">
+        <h1>地物波谱库浏览器</h1>
+        <button id="openAboutBtn" class="about-btn">📖 实验概述与说明</button>
+    </div>
+
+    <!-- 2. 主界面布局 -->
+    <div class="main-layout">
+        <!-- 左侧：光谱样本选择 -->
+        <div class="spectrum-controls">
+            <h3>光谱样本选择</h3>
+            <label for="categorySelect">类别：</label>
+            <select id="categorySelect">
+                <option value="all">全部类别</option>
+                <option value="vegetation">植被</option>
+                <option value="water">水体及冰雪混合样本</option>
+                <option value="soil">土壤</option>
+                <option value="mineral">矿物</option>
+                <option value="manmade">人造材料</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="搜索名称或编号，如 veg104">
+            <div id="spectrumList" class="spectrum-list"></div>
+            <div class="selected-title">已选：</div>
+            <div id="selectedChips" class="selected-chips">（尚未选择）</div>
+            <div class="button-group">
+                <button id="clearSpectraBtn">清空选择</button>
+            </div>
+        </div>
+
+        <!-- 右侧：光谱曲线与结果 -->
+        <div class="chart-container">
+            <div class="sensor-controls">
+                <h3>传感器波段选择</h3>
+                <label for="sensorSelect">选择传感器：</label>
+                <select id="sensorSelect">
+                    <option value="none">不显示波段</option>
+                    <option value="landsat8">Landsat-8 OLI</option>
+                    <option value="sentinel2">Sentinel-2A MSI</option><option value="gf1">高分一号 WFV1</option>
+                </select>
+                <p>色带仅示意标称范围。点击波段查看模拟反射率、NDWI 和 NDVI。</p><div id="bandList" class="band-list"></div>
+            </div>
+
+            <div id="chart"></div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>当前样本</h4>
+                    <div id="sampleInfo" class="info-body">尚未选择</div>
+                </div>
+                <div class="info-card">
+                    <h4>波段反射率</h4>
+                    <div id="bandResult" class="info-body">请点击图中波段查看</div>
+                </div>
+                <div class="info-card full">
+                    <h4>为什么选择这个波段</h4>
+                    <div id="explanation" class="info-body">点击波段后显示解释</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 实验概述模态框 -->
+    <div id="aboutModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAboutBtn">&times;</span>
+            
+            <h2>实验概述</h2>
+            <p>项目收录 USGS 光谱库第 7 版的 805 条 ASD 仪器记录。实验室和野外测量条件须逐条查证。卫星观测受大气吸收和传感器响应影响，图中曲线不能当作卫星连续实测光谱。</p>
+            <h2>如何比较</h2>
+            <p>先搜索 veg104，再选传感器和波段。程序按 1 nm 网格用梯形法计算 ∫ρS dλ / ∫S dλ。S 是对应传感器的响应，未模拟太阳光谱或大气传输。覆盖率只描述有效点所占响应权重。等权结果仅作方法对照，高分响应表覆盖 400–1040 nm，等权值包含带外波长。</p>
+            <p>水体指数 NDWI =（绿光 − 近红外）/（绿光 + 近红外）。植被指数 NDVI =（近红外 − 红光）/（近红外 + 红光）。跨传感器比较时应重新计算。</p>
+            <h2>数据来源与选择</h2>
+            <p>原项目 Landsat-8 OLI 表标注来源为 RTTOV。Sentinel-2A MSI 和高分一号 WFV1 采用 ACOLITE 整理表，高分数据尚未与官方定标表核验。结果仅供教学。</p>
+            <p>按原始文件核对材料、含水量、粒径、照明和观测角度。跨库比较须统一单位、波长和分辨率，保留缺测。水体类包含融雪和混合样本，不能代表纯水。</p>
+        </div>
+    </div>
+
+    <script src="science.js"></script><script src="app.js"></script>
+</body>
+</html>

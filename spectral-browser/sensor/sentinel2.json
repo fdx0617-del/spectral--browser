@@ -1,0 +1,98 @@
+
+{
+  "sensor": "Sentinel-2 MSI",
+  "unit": "nm",
+  "bands": [
+    {
+      "id": "B1",
+      "name": "Coastal Aerosol",
+      "name_cn": "海岸气溶胶",
+      "min": 433,
+      "max": 453
+    },
+    {
+      "id": "B2",
+      "name": "Blue",
+      "name_cn": "蓝光",
+      "min": 458,
+      "max": 523
+    },
+    {
+      "id": "B3",
+      "name": "Green",
+      "name_cn": "绿光",
+      "min": 543,
+      "max": 578
+    },
+    {
+      "id": "B4",
+      "name": "Red",
+      "name_cn": "红光",
+      "min": 650,
+      "max": 680
+    },
+    {
+      "id": "B5",
+      "name": "Red Edge 1",
+      "name_cn": "红边1",
+      "min": 698,
+      "max": 713
+    },
+    {
+      "id": "B6",
+      "name": "Red Edge 2",
+      "name_cn": "红边2",
+      "min": 733,
+      "max": 748
+    },
+    {
+      "id": "B7",
+      "name": "Red Edge 3",
+      "name_cn": "红边3",
+      "min": 773,
+      "max": 793
+    },
+    {
+      "id": "B8",
+      "name": "NIR",
+      "name_cn": "近红外",
+      "min": 785,
+      "max": 900
+    },
+    {
+      "id": "B8A",
+      "name": "Narrow NIR",
+      "name_cn": "窄近红外",
+      "min": 855,
+      "max": 875
+    },
+    {
+      "id": "B9",
+      "name": "Water Vapor",
+      "name_cn": "水汽",
+      "min": 935,
+      "max": 955
+    },
+    {
+      "id": "B10",
+      "name": "Cirrus",
+      "name_cn": "卷云",
+      "min": 1360,
+      "max": 1390
+    },
+    {
+      "id": "B11",
+      "name": "SWIR1",
+      "name_cn": "短波红外1",
+      "min": 1565,
+      "max": 1655
+    },
+    {
+      "id": "B12",
+      "name": "SWIR2",
+      "name_cn": "短波红外2",
+      "min": 2100,
+      "max": 2280
+    }
+  ]
+}

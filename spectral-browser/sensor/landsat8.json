@@ -1,0 +1,63 @@
+
+{
+  "sensor": "Landsat-8 OLI",
+  "unit": "nm",
+  "bands": [
+    {
+      "id": "B1",
+      "name": "Coastal Aerosol",
+      "name_cn": "海岸气溶胶",
+      "min": 433,
+      "max": 453
+    },
+    {
+      "id": "B2",
+      "name": "Blue",
+      "name_cn": "蓝光",
+      "min": 450,
+      "max": 515
+    },
+    {
+      "id": "B3",
+      "name": "Green",
+      "name_cn": "绿光",
+      "min": 525,
+      "max": 600
+    },
+    {
+      "id": "B4",
+      "name": "Red",
+      "name_cn": "红光",
+      "min": 630,
+      "max": 680
+    },
+    {
+      "id": "B5",
+      "name": "NIR",
+      "name_cn": "近红外",
+      "min": 845,
+      "max": 885
+    },
+    {
+      "id": "B6",
+      "name": "SWIR1",
+      "name_cn": "短波红外1",
+      "min": 1560,
+      "max": 1660
+    },
+    {
+      "id": "B7",
+      "name": "SWIR2",
+      "name_cn": "短波红外2",
+      "min": 2100,
+      "max": 2300
+    },
+    {
+      "id": "B9",
+      "name": "Cirrus",
+      "name_cn": "卷云",
+      "min": 1360,
+      "max": 1390
+    }
+  ]
+}
